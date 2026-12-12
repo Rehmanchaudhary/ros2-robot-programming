@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<!-- Lab 8: differential-drive robot described with URDF + Xacro.
+     Xacro properties and macros keep the dimensions in one place:
+     change a property and the whole model updates. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot">
+
+  <!-- Dimensions (metres, kilograms) -->
+  <xacro:property name="chassis_length" value="0.42"/>
+  <xacro:property name="chassis_width" value="0.30"/>
+  <xacro:property name="chassis_height" value="0.12"/>
+  <xacro:property name="chassis_mass" value="4.0"/>
+  <xacro:property name="wheel_radius" value="0.075"/>
+  <xacro:property name="wheel_width" value="0.045"/>
+  <xacro:property name="wheel_mass" value="0.4"/>
+  <xacro:property name="caster_radius" value="0.035"/>
+
+  <!-- Materials -->
+  <material name="chassis_blue">
+    <color rgba="0.10 0.35 0.75 1.0"/>
+  </material>
+  <material name="wheel_black">
+    <color rgba="0.08 0.08 0.08 1.0"/>
+  </material>
+  <material name="sensor_grey">
+    <color rgba="0.45 0.48 0.52 1.0"/>
+  </material>
+  <material name="accent_orange">
+    <color rgba="0.95 0.45 0.10 1.0"/>
+  </material>
+
+  <!-- Inertial helper: solid box approximation -->
+  <xacro:macro name="box_inertial" params="mass x y z">
+    <inertial>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass*(y*y+z*z)/12}" ixy="0" ixz="0"
+               iyy="${mass*(x*x+z*z)/12}" iyz="0"
+               izz="${mass*(x*x+y*y)/12}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Wheel macro: one definition, used for both wheels -->
+  <xacro:macro name="wheel" params="prefix y_offset">
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="wheel_black"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <inertia ixx="${wheel_mass*wheel_radius*wheel_radius/2}" ixy="0" ixz="0"
+                 iyy="${wheel_mass*(3*wheel_radius*wheel_radius+wheel_width*wheel_width)/12}" iyz="0"
+                 izz="${wheel_mass*(3*wheel_radius*wheel_radius+wheel_width*wheel_width)/12}"/>
+      </inertial>
+    </link>
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="chassis_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="0 ${y_offset} ${-chassis_height/2 + wheel_radius - 0.02}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Root link: the frame other software uses for the robot pose -->
+  <link name="base_link"/>
+
+  <joint name="base_to_chassis" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis_link"/>
+    <origin xyz="0 0 ${wheel_radius + 0.02}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Chassis -->
+  <link name="chassis_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+      <material name="chassis_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertial mass="${chassis_mass}"
+                        x="${chassis_length}" y="${chassis_width}" z="${chassis_height}"/>
+  </link>
+
+  <!-- Drive wheels (continuous joints, axis = Y) -->
+  <xacro:wheel prefix="left" y_offset="${chassis_width/2 + wheel_width/2}"/>
+  <xacro:wheel prefix="right" y_offset="${-chassis_width/2 - wheel_width/2}"/>
+
+  <!-- Front caster ball -->
+  <link name="caster_link">
+    <visual>
+      <geometry>
+        <sphere radius="${caster_radius}"/>
+      </geometry>
+      <material name="sensor_grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="${caster_radius}"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertial mass="0.1" x="0.07" y="0.07" z="0.07"/>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="chassis_link"/>
+    <child link="caster_link"/>
+    <origin xyz="${chassis_length/2 - 0.05} 0 ${-chassis_height/2 - 0.005}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Lidar on top -->
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.045" length="0.05"/>
+      </geometry>
+      <material name="accent_orange"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.045" length="0.05"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertial mass="0.2" x="0.09" y="0.09" z="0.05"/>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="chassis_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.05 0 ${chassis_height/2 + 0.025}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Front camera -->
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.04 0.09 0.04"/>
+      </geometry>
+      <material name="sensor_grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.04 0.09 0.04"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertial mass="0.1" x="0.04" y="0.09" z="0.04"/>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="chassis_link"/>
+    <child link="camera_link"/>
+    <origin xyz="${chassis_length/2 + 0.02} 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+</robot>

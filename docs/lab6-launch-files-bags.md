@@ -19,14 +19,30 @@ source /opt/ros/humble/setup.bash
 source ~/ros2_ws/install/setup.bash
 ```
 
+**Terminal 1** — one launch file starts publisher and subscriber:
 ```bash
 ros2 launch my_py_pkg robot_news.launch.py
+```
+
+**Terminal 1** (stop the previous launch with Ctrl+C first) — parameters:
+```bash
 ros2 launch my_py_pkg parameters.launch.py
 ```
-Record a bag (publisher running in another terminal):
+
+Record a bag — **Terminal 1** (publisher):
 ```bash
 ros2 run my_py_pkg robot_news_station
+```
+
+**Terminal 2** (record, then stop recording with Ctrl+C):
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ros2_ws/install/setup.bash
 ros2 bag record -o robot_news_bag /robot_news
+```
+
+**Terminal 2** (after recording stops):
+```bash
 ros2 bag info robot_news_bag
 ros2 bag play robot_news_bag
 ```

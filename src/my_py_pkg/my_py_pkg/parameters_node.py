@@ -39,6 +39,14 @@ class ParametersNode(Node):
                 self.led_brightness_ = param.value
             elif param.name == 'robot_name':
                 self.robot_name_ = param.value
+            elif param.name == 'publish_period':
+                if param.value <= 0:
+                    return SetParametersResult(
+                        successful=False,
+                        reason='publish_period must be greater than 0')
+                self.timer_.cancel()
+                self.timer_ = self.create_timer(
+                    param.value, self.timer_callback)
             self.get_logger().info(
                 f'Parameter changed: {param.name} = {param.value}')
         return SetParametersResult(successful=True)

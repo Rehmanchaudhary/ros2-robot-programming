@@ -17,8 +17,7 @@ class SetLedClientNode(Node):
         request = SetLed.Request()
         request.led_on = True
         request.brightness = 200
-        future = self.client_.call_async(request)
-        future.add_done_callback(self.callback_result)
+        self.future_ = self.client_.call_async(request)
 
     def callback_result(self, future):
         response = future.result()
@@ -30,9 +29,11 @@ def main(args=None):
     rclpy.init(args=args)
     node = SetLedClientNode()
     try:
-        rclpy.spin(node)
+        rclpy.spin_until_future_complete(node, node.future_)
+        node.callback_result(node.future_)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    node.destroy_node()
     if rclpy.ok():
         rclpy.shutdown()
 

@@ -1,4 +1,4 @@
-"""Lab 6 launch file: parameters node with its YAML config."""
+"""Lab 5/6 launch file: parameters node with its YAML config."""
 import os
 
 from ament_index_python.packages import get_package_share_directory

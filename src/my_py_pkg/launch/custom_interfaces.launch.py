@@ -1,4 +1,4 @@
-"""Lab 6 launch file: custom message publisher and subscriber."""
+"""Lab 5/6 launch file: custom message publisher and subscriber."""
 from launch import LaunchDescription
 from launch_ros.actions import Node
 

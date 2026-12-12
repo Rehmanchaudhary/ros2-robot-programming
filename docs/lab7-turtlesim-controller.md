@@ -19,12 +19,20 @@ source /opt/ros/humble/setup.bash
 source ~/ros2_ws/install/setup.bash
 ```
 
+**Terminal 1**:
 ```bash
 ros2 launch my_py_pkg turtlesim.launch.py
 ```
-In a second terminal:
+
+**Terminal 2** (pose; stop with Ctrl+C):
 ```bash
+source /opt/ros/humble/setup.bash
+source ~/ros2_ws/install/setup.bash
 ros2 topic echo /turtle1/pose
+```
+
+**Terminal 2** (velocity commands; stop with Ctrl+C):
+```bash
 ros2 topic echo /turtle1/cmd_vel
 ```
 

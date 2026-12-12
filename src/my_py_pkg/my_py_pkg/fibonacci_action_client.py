@@ -12,6 +12,7 @@ class FibonacciActionClientNode(Node):
 
     def __init__(self):
         super().__init__('fibonacci_action_client')
+        self.done_ = False
         self.client_ = ActionClient(self, Fibonacci, 'fibonacci')
         self.client_.wait_for_server()
         goal = Fibonacci.Goal()
@@ -24,6 +25,7 @@ class FibonacciActionClientNode(Node):
         goal_handle = future.result()
         if not goal_handle.accepted:
             self.get_logger().info('Goal rejected')
+            self.done_ = True
             return
         self.get_logger().info('Goal accepted')
         result_future = goal_handle.get_result_async()
@@ -35,15 +37,18 @@ class FibonacciActionClientNode(Node):
     def result_callback(self, future):
         result = future.result().result
         self.get_logger().info(f'Result: {result.sequence}')
+        self.done_ = True
 
 
 def main(args=None):
     rclpy.init(args=args)
     node = FibonacciActionClientNode()
     try:
-        rclpy.spin(node)
+        while rclpy.ok() and not node.done_:
+            rclpy.spin_once(node, timeout_sec=0.1)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    node.destroy_node()
     if rclpy.ok():
         rclpy.shutdown()
 

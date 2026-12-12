@@ -1,17 +1,18 @@
-# ROS 2 Robot Programming - Labs 1 to 7
+# ROS 2 Robot Programming - Labs 1 to 8
 
 🌐 **Live site: https://rehmanchaudhary.github.io/ros2-robot-programming/**
 
 A ROS 2 project covering the core building blocks of robot software:
 nodes, topics, services, actions, custom interfaces, parameters,
-launch files, bags, and a turtlesim go-to-goal controller.
+launch files, bags, a turtlesim go-to-goal controller, and a
+URDF/Xacro robot description.
 Built and tested on Ubuntu 22.04 with ROS 2 Humble.
 
 ## Labs
 
 The labs cover, in order: nodes, topics, services, actions, custom
-interfaces, parameters, launch files, bags, and a turtlesim
-go-to-goal controller.
+interfaces, parameters, launch files, bags, a turtlesim
+go-to-goal controller, and robot description with URDF/Xacro.
 
 | Lab | Topic | Main files | Doc |
 | --- | --- | --- | --- |
@@ -22,42 +23,67 @@ go-to-goal controller.
 | 5 | Custom interfaces + parameters | `my_robot_interfaces`, `parameters_node`, YAML config | [docs/lab5-custom-interfaces-parameters.md](docs/lab5-custom-interfaces-parameters.md) |
 | 6 | Launch files + bags | `launch/*.launch.py`, `ros2 bag` | [docs/lab6-launch-files-bags.md](docs/lab6-launch-files-bags.md) |
 | 7 | Turtlesim controller | `turtlesim_controller`, `turtle_math` | [docs/lab7-turtlesim-controller.md](docs/lab7-turtlesim-controller.md) |
+| 8 | Robot description (URDF/Xacro) | `my_robot_description`, `robot.urdf.xacro`, RViz launch | [docs/lab8-robot-description.md](docs/lab8-robot-description.md) |
 
 Test results: [docs/test-results.md](docs/test-results.md).
 
-
 ## Setup
 
-- Windows host with VMware Workstation
-- Ubuntu 22.04 LTS virtual machine
+- Ubuntu 22.04 LTS (a VMware virtual machine in my setup)
 - ROS 2 Humble Hawksbill
-- Workspace: `~/ros2_ws` (source packages in `~/ros2_ws/src`)
+- This repository root is the colcon workspace root (`src/` is at the top)
 
 ## Build
 
 ```bash
+git clone https://github.com/Rehmanchaudhary/ros2-robot-programming.git
+cd ros2-robot-programming
 source /opt/ros/humble/setup.bash
-cd ~/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y
 colcon build
 source install/setup.bash
 ```
 
-Expected output ends with `Summary: 3 packages finished`.
+Expected output ends with `Summary: 4 packages finished`.
 Run the two `source` lines again in every new terminal.
+On my VM the same packages also live in `~/ros2_ws/src`.
 
 ## Quick demos
 
+Lab 2 — publisher + subscriber together:
+
+**Terminal 1**
 ```bash
-# Lab 2: publisher + subscriber together
 ros2 launch my_py_pkg robot_news.launch.py
+```
 
-# Lab 5: custom interfaces + parameters
-ros2 launch my_py_pkg custom_interfaces.launch.py
+Lab 5 — parameters:
+
+**Terminal 1**
+```bash
 ros2 launch my_py_pkg parameters.launch.py
-ros2 param set /parameters_node led_brightness 99
+```
 
-# Lab 7: turtlesim go-to-goal controller
+**Terminal 2**
+```bash
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 param set /parameters_node led_brightness 99
+ros2 param set /parameters_node publish_period 0.5
+```
+
+Lab 7 — turtlesim go-to-goal controller:
+
+**Terminal 1**
+```bash
 ros2 launch my_py_pkg turtlesim.launch.py
+```
+
+Lab 8 — robot description in RViz:
+
+**Terminal 1**
+```bash
+ros2 launch my_robot_description display.launch.py
 ```
 
 Each lab document lists the aim, files, run commands in order and the
@@ -69,7 +95,9 @@ expected output.
 src/my_first_package/      Lab 1: first node, talker, listener (ament_python)
 src/my_robot_interfaces/   Lab 5: RobotStatus.msg, SetLed.srv, CountUntil.action (ament_cmake)
 src/my_py_pkg/             Labs 2-7 nodes, launch files, config YAML, tests (ament_python)
-docs/                      Lab 1-7 notes and verified test results
+src/my_robot_description/  Lab 8: URDF/Xacro robot model, RViz launch (ament_python)
+docs/                      Lab 1-8 notes and test results
+index.html                 Project web page (GitHub Pages)
 ```
 
 ## Licence

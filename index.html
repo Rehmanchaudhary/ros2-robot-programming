@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROS 2 Robot Programming — Labs 1 to 7 | Abdul Rehman</title>
-<meta name="description" content="Abdul Rehman's ROS 2 Robot Programming Labs 1-7: nodes, topics, services, actions, custom interfaces, parameters, launch files, bags and a turtlesim go-to-goal controller. Built and tested on Ubuntu 22.04 with ROS 2 Humble.">
+<title>ROS 2 Robot Programming — Labs 1 to 8 | Abdul Rehman</title>
+<meta name="description" content="Abdul Rehman's ROS 2 Robot Programming Labs 1-8: nodes, topics, services, actions, custom interfaces, parameters, launch files, bags, a turtlesim go-to-goal controller and a URDF/Xacro robot description. Built and tested on Ubuntu 22.04 with ROS 2 Humble.">
 <style>
   :root{
     --bg:#070b16; --panel:#0e1628; --panel2:#111d36; --line:#22345c;
@@ -104,10 +104,10 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="badge">ROS 2 HUMBLE &nbsp;•&nbsp; UBUNTU 22.04 &nbsp;•&nbsp; LABS 1–7 COMPLETE</span>
-        <h1>ROS 2 Robot Programming<br><span class="grad">Labs 1 to 7</span></h1>
+        <span class="badge">ROS 2 HUMBLE &nbsp;•&nbsp; UBUNTU 22.04 &nbsp;•&nbsp; LABS 1–8 COMPLETE</span>
+        <h1>ROS 2 Robot Programming<br><span class="grad">Labs 1 to 8</span></h1>
         <p class="sub">From my first ROS 2 node to a turtlesim robot that drives itself to its goals —
-          nodes, topics, services, actions, custom interfaces, parameters, launch files and bags.
+          nodes, topics, services, actions, custom interfaces, parameters, launch files, bags and a URDF/Xacro robot model.
           Every lab was built, run and tested on my own Ubuntu virtual machine.</p>
         <div class="who">
           <span class="chip"><b>Abdul Rehman</b></span>
@@ -150,10 +150,10 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="n">7</div><div class="l">Labs completed</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">ROS 2 packages built</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">Labs completed</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">ROS 2 packages built</div></div>
       <div class="stat"><div class="n">15+</div><div class="l">Nodes written &amp; tested</div></div>
-      <div class="stat"><div class="n">100%</div><div class="l">Tests verified on VM</div></div>
+      <div class="stat"><div class="n">8/8</div><div class="l">Labs built &amp; demo-tested</div></div>
     </div>
   </div>
 </header>
@@ -162,8 +162,8 @@
 
   <section id="labs">
     <h2><span class="bar"></span>The Labs</h2>
-    <p class="lead">A hands-on ROS 2 project covering the core building blocks of robot software, from a first node to a turtlesim go-to-goal controller. Built and tested on Ubuntu 22.04 with ROS 2 Humble.</p>
-    <div class="note">The labs cover, in order: nodes, topics, services, actions, custom interfaces, parameters, launch files, bags, and a turtlesim go-to-goal controller.</div>
+    <p class="lead">A hands-on ROS 2 project covering the core building blocks of robot software, from a first node to a turtlesim controller and a URDF/Xacro robot model. Built and tested on Ubuntu 22.04 with ROS 2 Humble.</p>
+    <div class="note">The labs cover, in order: nodes, topics, services, actions, custom interfaces, parameters, launch files, bags, a turtlesim go-to-goal controller, and robot description with URDF/Xacro.</div>
 
     <div class="labs">
       <article class="lab" style="--c:#38e1c6">
@@ -221,35 +221,47 @@
         <div class="result"><b>Verified:</b> turtle spawned at (5.54, 5.54), reached goal (8.0, 8.0) on screen; maths unit tests 3 passed.</div>
         <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab7-turtlesim-controller.md">Lab documentation →</a>
       </article>
+
+      <article class="lab" style="--c:#2bb3ff">
+        <div class="num">Lab 8</div><h3>Robot Description (URDF/Xacro)</h3>
+        <p>A differential-drive robot model built with Xacro properties and macros — chassis, continuous wheel joints, caster, lidar and camera — displayed in RViz with live joint states.</p>
+        <p class="files"><code>my_robot_description</code> · <code>robot.urdf.xacro</code> · <code>display.launch.py</code></p>
+        <div class="result"><b>Verified:</b> <code>check_urdf</code> parsed the model successfully; RViz launch published <code>/robot_description</code> and TF, wheels turning.</div>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab8-robot-description.md">Lab documentation →</a>
+      </article>
     </div>
   </section>
 
   <section id="run">
     <h2><span class="bar"></span>Build &amp; Run</h2>
-    <p class="lead">Setup: Windows host with VMware Workstation, Ubuntu 22.04 LTS virtual machine,
-      ROS 2 Humble Hawksbill, workspace <code>~/ros2_ws</code>.</p>
+    <p class="lead">Ubuntu 22.04 with ROS 2 Humble. The repository root is the
+      colcon workspace root.</p>
     <div class="cols">
       <div class="panel">
         <h3>Build the workspace</h3>
-<pre><span class="cm"># in every new terminal, first:</span>
+<pre>git clone https://github.com/Rehmanchaudhary/ros2-robot-programming.git
+cd ros2-robot-programming
 source /opt/ros/humble/setup.bash
-cd ~/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y
 colcon build
 source install/setup.bash
-<span class="cm"># expected: Summary: 3 packages finished</span></pre>
+<span class="cm"># expected: Summary: 4 packages finished</span></pre>
       </div>
       <div class="panel">
         <h3>Quick demos</h3>
-<pre><span class="cm"># Lab 2: publisher + subscriber together</span>
+<pre><span class="cm"># Terminal 1 — Lab 2: publisher + subscriber</span>
 ros2 launch my_py_pkg robot_news.launch.py
 
-<span class="cm"># Lab 5: custom interfaces + parameters</span>
-ros2 launch my_py_pkg custom_interfaces.launch.py
+<span class="cm"># Terminal 1 — Lab 5: parameters</span>
 ros2 launch my_py_pkg parameters.launch.py
+<span class="cm"># Terminal 2 — change a parameter live</span>
 ros2 param set /parameters_node led_brightness 99
 
-<span class="cm"># Lab 7: turtlesim go-to-goal controller</span>
-ros2 launch my_py_pkg turtlesim.launch.py</pre>
+<span class="cm"># Terminal 1 — Lab 7: turtlesim controller</span>
+ros2 launch my_py_pkg turtlesim.launch.py
+
+<span class="cm"># Terminal 1 — Lab 8: robot model in RViz</span>
+ros2 launch my_robot_description display.launch.py</pre>
       </div>
     </div>
   </section>
@@ -261,13 +273,14 @@ ros2 launch my_py_pkg turtlesim.launch.py</pre>
     <div class="panel" style="overflow-x:auto">
       <table>
         <tr><th>Test</th><th>Result</th><th>Status</th></tr>
-        <tr><td><b>Build</b> — colcon build</td><td>3 packages finished (my_first_package, my_robot_interfaces, my_py_pkg)</td><td class="pass">PASS</td></tr>
+        <tr><td><b>Build</b> — colcon build</td><td>4 packages finished (my_first_package, my_robot_interfaces, my_py_pkg, my_robot_description)</td><td class="pass">PASS</td></tr>
         <tr><td><b>Lab 3</b> — service</td><td>7 + 8 = 15; CLI 10 + 32 = 42</td><td class="pass">PASS</td></tr>
         <tr><td><b>Lab 4</b> — action</td><td>Fibonacci feedback to 55, final result matched</td><td class="pass">PASS</td></tr>
         <tr><td><b>Lab 5</b> — interfaces</td><td>Custom msg / srv / action all ran; action SUCCEEDED</td><td class="pass">PASS</td></tr>
         <tr><td><b>Lab 5</b> — parameters</td><td>YAML 200 → live set 99 OK → 999 rejected (0–255)</td><td class="pass">PASS</td></tr>
         <tr><td><b>Lab 6</b> — bag</td><td>7 messages recorded on /robot_news, info read back</td><td class="pass">PASS</td></tr>
         <tr><td><b>Lab 7</b> — turtlesim</td><td>Reached goal (8.0, 8.0) on display; unit tests 3 passed</td><td class="pass">PASS</td></tr>
+        <tr><td><b>Lab 8</b> — URDF/Xacro</td><td>check_urdf parsed the model; RViz launch published robot description and TF</td><td class="pass">PASS</td></tr>
       </table>
     </div>
   </section>

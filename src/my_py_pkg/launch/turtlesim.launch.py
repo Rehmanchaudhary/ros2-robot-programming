@@ -1,4 +1,4 @@
-"""Lab 6/7 launch file: turtlesim plus go-to-goal controller."""
+"""Lab 7 launch file: turtlesim plus go-to-goal controller."""
 import os
 
 from ament_index_python.packages import get_package_share_directory
