@@ -1,0 +1,5 @@
+parameters_node:
+  ros__parameters:
+    robot_name: "LIMO"
+    publish_period: 1.0
+    led_brightness: 200

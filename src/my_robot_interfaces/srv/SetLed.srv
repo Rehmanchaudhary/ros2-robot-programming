@@ -1,0 +1,6 @@
+# Lab 5 custom service: turn a robot LED on or off.
+bool led_on
+int64 brightness
+---
+bool success
+string message

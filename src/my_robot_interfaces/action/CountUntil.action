@@ -1,0 +1,6 @@
+# Lab 5 custom action: count from 0 up to a target number.
+int64 target_number
+---
+int64 final_number
+---
+int64 current_number

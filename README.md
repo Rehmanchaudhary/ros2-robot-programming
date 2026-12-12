@@ -1,103 +1,83 @@
-# ROS 2 Robot Programming
+# ROS 2 Robot Programming - Labs 1 to 7
 
 My ROS 2 learning repository, following Dr Muhammad Kazim's
-[ROS 2 Robot Programming course](https://kazimbalti.github.io/ros2-robot-programming-course/).
+[ROS 2 Robot Programming course](https://kazimbalti.github.io/ros2-robot-programming-course/)
+(University of Lahore).
 
-> **Current progress (Dec 2026): Mission Zero + Lecture One.**
-> This repo contains my first ROS 2 package (talker/listener) and turtlesim
-> practice notes. It does not yet cover the later lectures or the LIMO robot work.
+> **Current progress (Dec 2026): Labs 1-7.**
+> Nodes, topics, services, actions, custom interfaces, parameters,
+> launch files, bags, and a turtlesim go-to-goal controller.
+> The LIMO robot lectures (Part B) are not in this repo yet.
+
+## Lab mapping
+
+The course site describes Part A (Lectures 2-7) as: nodes, topics,
+services, custom interfaces, parameters, launch files, bags and the
+"Catch Them All" turtlesim project, with the go-to-goal controller in
+Lecture 6. My lab folders follow that order:
+
+| Lab | Topic | Main files | Doc |
+| --- | --- | --- | --- |
+| 1 | Nodes | `my_first_package` (`my_node`, `talker`, `listener`) | [docs/lab1-nodes.md](docs/lab1-nodes.md) |
+| 2 | Topics | `robot_news_station`, `smartphone` | [docs/lab2-topics.md](docs/lab2-topics.md) |
+| 3 | Services | `add_two_ints_server/client` | [docs/lab3-services.md](docs/lab3-services.md) |
+| 4 | Actions | `fibonacci_action_server/client` | [docs/lab4-actions.md](docs/lab4-actions.md) |
+| 5 | Custom interfaces + parameters | `my_robot_interfaces`, `parameters_node`, YAML config | [docs/lab5-custom-interfaces-parameters.md](docs/lab5-custom-interfaces-parameters.md) |
+| 6 | Launch files + bags | `launch/*.launch.py`, `ros2 bag` | [docs/lab6-launch-files-bags.md](docs/lab6-launch-files-bags.md) |
+| 7 | Turtlesim controller | `turtlesim_controller`, `turtle_math` | [docs/lab7-turtlesim-controller.md](docs/lab7-turtlesim-controller.md) |
+
+Test evidence: [docs/test-results.md](docs/test-results.md).
+
+Note: the exact lab numbering is my mapping of the Part A topics in
+course order. If sir numbers a lab differently, the topic files and
+docs above still show which work covers which topic.
 
 ## Setup
 
-- Windows host with VMware Workstation Pro
+- Windows host with VMware Workstation
 - Ubuntu 22.04 LTS virtual machine
 - ROS 2 Humble Hawksbill
 - Workspace: `~/ros2_ws` (source packages in `~/ros2_ws/src`)
 
-## What ROS 2 is
-
-ROS 2 (Robot Operating System 2) is a framework for building robot software
-as independent programs called **nodes** that communicate by publishing and
-subscribing to **topics** (and using services/actions for request/response and
-long-running goals). A camera, a motor driver, and a navigation algorithm can
-each be a node that talks to the others.
-
-## Build the workspace
+## Build
 
 ```bash
+source /opt/ros/humble/setup.bash
 cd ~/ros2_ws
 colcon build
 source install/setup.bash
 ```
 
-- `colcon build` compiles every package in `src/`.
-- `source install/setup.bash` makes the built packages available in this
-  terminal. Add it to `~/.bashrc` to run it automatically in new terminals.
+Expected output ends with `Summary: 3 packages finished`.
+Run the two `source` lines again in every new terminal.
 
-Expected output: colcon reports the package finishing, e.g.
-`Finished <<< my_first_package`.
-
-## Talker / listener (Lecture One practice)
-
-Package: `src/my_first_package` — a standard `ament_python` package.
-
-Run the talker in one terminal:
+## Quick demos
 
 ```bash
-ros2 run my_first_package talker
+# Lab 2: publisher + subscriber together
+ros2 launch my_py_pkg robot_news.launch.py
+
+# Lab 5: custom interfaces + parameters
+ros2 launch my_py_pkg custom_interfaces.launch.py
+ros2 launch my_py_pkg parameters.launch.py
+ros2 param set /parameters_node led_brightness 99
+
+# Lab 7: turtlesim go-to-goal controller
+ros2 launch my_py_pkg turtlesim.launch.py
 ```
 
-Expected output: it publishes a `Hello World` counter message on the
-`/chatter` topic about twice per second.
-
-Watch the topic in a second terminal (source the workspace first):
-
-```bash
-ros2 topic echo /chatter
-```
-
-Expected output: a stream of messages such as `data: Hello World: 159`,
-`data: Hello World: 160`, and so on.
-
-Run the listener instead to receive the messages in code:
-
-```bash
-ros2 run my_first_package listener
-```
-
-Expected output: `I heard: "Hello World: <counter>"` for each message.
-
-## Turtlesim basics
-
-Start the simulator in one terminal:
-
-```bash
-ros2 run turtlesim turtlesim_node
-```
-
-Expected output: a window opens showing a turtle in the centre.
-
-Drive it with the keyboard in a second terminal:
-
-```bash
-ros2 run turtlesim turtle_teleop_key
-```
-
-Expected output: arrow keys move the turtle and it leaves a line behind it.
-Each terminal is a separate node; they communicate over topics.
+Each lab doc has the exact commands in order, the expected output,
+and short viva questions with answers.
 
 ## Repository layout
 
 ```text
-src/my_first_package/
-  package.xml                 package metadata and dependencies
-  setup.py                    ament_python build/entry-point definition
-  resource/my_first_package   ament resource marker
-  my_first_package/
-    talker.py                 publishes Hello World on /chatter
-    listener.py               subscribes to /chatter and logs messages
+src/my_first_package/      Lab 1: first node, talker, listener (ament_python)
+src/my_robot_interfaces/   Lab 5: RobotStatus.msg, SetLed.srv, CountUntil.action (ament_cmake)
+src/my_py_pkg/             Labs 2-7 nodes, launch files, config YAML, tests (ament_python)
+docs/                      Lab 1-7 notes and verified test results
 ```
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).

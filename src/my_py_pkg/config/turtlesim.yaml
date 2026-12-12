@@ -1,0 +1,6 @@
+turtlesim_controller:
+  ros__parameters:
+    target_x: 8.0
+    target_y: 8.0
+    linear_gain: 0.5
+    angular_gain: 4.0

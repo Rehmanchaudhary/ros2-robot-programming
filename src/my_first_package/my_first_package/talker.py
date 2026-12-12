@@ -1,6 +1,7 @@
 """Lecture One practice: publish Hello World messages on /chatter."""
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import String
 
@@ -23,9 +24,13 @@ class Talker(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = Talker()
-    rclpy.spin(node)
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     node.destroy_node()
-    rclpy.shutdown()
+    if rclpy.ok():
+        rclpy.shutdown()
 
 
 if __name__ == '__main__':

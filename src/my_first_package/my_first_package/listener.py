@@ -1,6 +1,7 @@
 """Lecture One practice: subscribe to /chatter and log messages."""
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import String
 
@@ -18,9 +19,13 @@ class Listener(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = Listener()
-    rclpy.spin(node)
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     node.destroy_node()
-    rclpy.shutdown()
+    if rclpy.ok():
+        rclpy.shutdown()
 
 
 if __name__ == '__main__':
