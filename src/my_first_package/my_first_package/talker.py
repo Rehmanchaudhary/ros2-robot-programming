@@ -1,4 +1,4 @@
-"""Lecture One practice: publish Hello World messages on /chatter."""
+"""Talker node: publish Hello World messages on /chatter."""
 
 import rclpy
 from rclpy.executors import ExternalShutdownException

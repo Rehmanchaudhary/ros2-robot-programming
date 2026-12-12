@@ -2,20 +2,16 @@
 
 🌐 **Live site: https://rehmanchaudhary.github.io/ros2-robot-programming/**
 
-My ROS 2 learning repository, following Dr Muhammad Kazim's
-[ROS 2 Robot Programming course](https://kazimbalti.github.io/ros2-robot-programming-course/)
-(University of Lahore).
-
-> **Current progress (Dec 2026): Labs 1-7.**
-> Nodes, topics, services, actions, custom interfaces, parameters,
-> launch files, bags, and a turtlesim go-to-goal controller.
-> The LIMO robot lectures (Part B) are not in this repo yet.
+A ROS 2 project covering the core building blocks of robot software:
+nodes, topics, services, actions, custom interfaces, parameters,
+launch files, bags, and a turtlesim go-to-goal controller.
+Built and tested on Ubuntu 22.04 with ROS 2 Humble.
 
 ## Labs
 
-The labs follow the Part A topic order of the course: nodes, topics,
-services, custom interfaces, parameters, launch files, bags and the
-"Catch Them All" turtlesim project.
+The labs cover, in order: nodes, topics, services, actions, custom
+interfaces, parameters, launch files, bags, and a turtlesim
+go-to-goal controller.
 
 | Lab | Topic | Main files | Doc |
 | --- | --- | --- | --- |

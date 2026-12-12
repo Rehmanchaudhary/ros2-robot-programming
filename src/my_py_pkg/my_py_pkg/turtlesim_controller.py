@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lab 7: drive the turtlesim turtle to a list of goals.
 
-This is a simple go-to-goal controller in the style of the
-Catch Them All project: reach one target, then move to the next.
+This is a simple go-to-goal controller: reach one target,
+then move to the next.
 """
 import rclpy
 from rclpy.executors import ExternalShutdownException

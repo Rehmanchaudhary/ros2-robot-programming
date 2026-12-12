@@ -1,4 +1,4 @@
-# Lab 7 - Turtlesim Go-To-Goal Controller (Catch Them All style)
+# Lab 7 - Turtlesim Go-To-Goal Controller
 
 ## Aim
 Drive the turtlesim turtle to a list of goals automatically:

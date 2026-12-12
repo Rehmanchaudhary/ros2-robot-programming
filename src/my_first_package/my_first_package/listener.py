@@ -1,4 +1,4 @@
-"""Lecture One practice: subscribe to /chatter and log messages."""
+"""Listener node: subscribe to /chatter and log messages."""
 
 import rclpy
 from rclpy.executors import ExternalShutdownException
