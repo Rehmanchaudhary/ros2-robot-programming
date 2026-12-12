@@ -31,8 +31,3 @@ ros2 topic hz /robot_news
 
 ## Expected output
 The smartphone prints `Hi, this is LIMO from the robot news station.` about twice per second.
-
-## Viva
-- **What is a topic?** A named channel where nodes publish and subscribe to messages.
-- **Publisher vs subscriber?** A publisher sends messages; a subscriber receives them with a callback function.
-- **What is the `10` in `create_publisher(..., 10)`?** The queue size: how many messages to keep if the receiver is slow.

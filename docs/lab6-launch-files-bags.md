@@ -35,8 +35,3 @@ ros2 bag play robot_news_bag
 One launch command starts publisher and subscriber together, and the
 smartphone prints the LIMO news message. In my test the bag recorded
 7 messages on `/robot_news` in about 3 seconds (25.0 KiB, sqlite3).
-
-## Viva
-- **Why use a launch file?** A real robot has many nodes. A launch file starts them all, with the right names and parameters, in one command.
-- **What is a bag?** A recording of topic messages. I can play it back later to test my code without the real robot.
-- **Where do launch and config files get installed?** `setup.py` copies them into `share/my_py_pkg/launch` and `share/my_py_pkg/config`.

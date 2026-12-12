@@ -29,8 +29,3 @@ ros2 action send_goal /fibonacci example_interfaces/action/Fibonacci "{order: 10
 ## Expected output
 Feedback grows step by step: `[0, 1, 1]`, `[0, 1, 1, 2]`, and so on.
 Final result: `[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]`.
-
-## Viva
-- **Service vs action?** An action is for long tasks. It gives feedback while working and can be cancelled.
-- **What are goal, feedback and result?** Goal is the request, feedback is progress, result is the final answer.
-- **Why a MultiThreadedExecutor here?** So the server can receive a cancel request while it is still working on the goal.

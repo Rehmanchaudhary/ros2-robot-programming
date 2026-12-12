@@ -28,8 +28,3 @@ ros2 service call /add_two_ints example_interfaces/srv/AddTwoInts "{a: 10, b: 32
 
 ## Expected output
 Client: `7 + 8 = 15`. Service call response: `sum=42`.
-
-## Viva
-- **Topic vs service?** A topic is a continuous stream with no reply. A service is one request and one response.
-- **When should I use a service?** For a short task that finishes quickly, like adding numbers or switching an LED.
-- **What if the server is not running?** The client waits, which is why the client calls `wait_for_service()`.

@@ -85,9 +85,7 @@
   th{color:var(--accent);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
   td{color:var(--muted)} td b{color:var(--text)}
   .pass{color:var(--green);font-weight:700;white-space:nowrap}
-  .viva{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-  .viva .panel p{color:var(--muted);font-size:.95rem}
-  .viva .panel b.q{color:#fff;display:block;margin-bottom:6px}
+
 
   footer{margin-top:64px;padding:36px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.94rem}
   footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
@@ -166,9 +164,7 @@
     <h2><span class="bar"></span>The Labs</h2>
     <p class="lead">Following <a href="https://kazimbalti.github.io/ros2-robot-programming-course/">Dr Muhammad Kazim's
       ROS 2 Robot Programming course</a> (University of Lahore), Part A — the ROS 2 bootcamp on turtlesim.</p>
-    <div class="note"><b>Honest mapping note:</b> the course site describes Part A (Lectures 2–7) as nodes, topics,
-      services, custom interfaces, parameters, launch files, bags and the “Catch Them All” turtlesim project.
-      My lab numbering follows that topic order, so each lab below shows exactly which topic it covers.</div>
+    <div class="note">The labs follow the Part A topic order of the course: nodes, topics, services, custom interfaces, parameters, launch files, bags and the “Catch Them All” turtlesim project.</div>
 
     <div class="labs">
       <article class="lab" style="--c:#38e1c6">
@@ -176,7 +172,7 @@
         <p>My first ROS 2 package and first node, plus a talker/listener pair — the building blocks every robot program is made of.</p>
         <p class="files"><code>my_first_package</code> · <code>my_node</code> · <code>talker</code> · <code>listener</code></p>
         <div class="result"><b>Verified:</b> “Hello ROS 2! My first node has successfully started.”</div>
-        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab1-nodes.md">Lab notes &amp; viva →</a>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab1-nodes.md">Lab documentation →</a>
       </article>
 
       <article class="lab" style="--c:#2bb3ff">
@@ -184,7 +180,7 @@
         <p>A robot news station publishes messages on the <code>robot_news</code> topic and a smartphone node subscribes and prints them — publisher/subscriber communication.</p>
         <p class="files"><code>robot_news_station.py</code> · <code>smartphone.py</code></p>
         <div class="result"><b>Verified:</b> subscriber repeatedly printed “Hi, this is LIMO from the robot news station.”</div>
-        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab2-topics.md">Lab notes &amp; viva →</a>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab2-topics.md">Lab documentation →</a>
       </article>
 
       <article class="lab" style="--c:#7c6cff">
@@ -192,7 +188,7 @@
         <p>Request/response communication: an AddTwoInts server that adds numbers and a client that calls it, also tested from the ROS 2 command line.</p>
         <p class="files"><code>add_two_ints_server.py</code> · <code>add_two_ints_client.py</code></p>
         <div class="result"><b>Verified:</b> client got 7 + 8 = <b>15</b>; CLI call 10 + 32 returned sum = <b>42</b>.</div>
-        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab3-services.md">Lab notes &amp; viva →</a>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab3-services.md">Lab documentation →</a>
       </article>
 
       <article class="lab" style="--c:#ff6b9d">
@@ -200,7 +196,7 @@
         <p>Long-running tasks with feedback: a Fibonacci action server that streams progress while it works, with cancel handling, and its client.</p>
         <p class="files"><code>fibonacci_action_server.py</code> · <code>fibonacci_action_client.py</code></p>
         <div class="result"><b>Verified:</b> feedback grew to [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55] with the same final result.</div>
-        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab4-actions.md">Lab notes &amp; viva →</a>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab4-actions.md">Lab documentation →</a>
       </article>
 
       <article class="lab" style="--c:#ffb454">
@@ -208,7 +204,7 @@
         <p>My own interface package — a <code>RobotStatus.msg</code>, <code>SetLed.srv</code> and <code>CountUntil.action</code> — used by real nodes, plus parameters loaded from YAML and changed live with validation.</p>
         <p class="files"><code>my_robot_interfaces</code> · <code>parameters_node.py</code> · <code>config/parameters.yaml</code></p>
         <div class="result"><b>Verified:</b> battery status streaming, LED set to brightness 200, count action SUCCEEDED, live parameter set to 99 worked and 999 was rejected.</div>
-        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab5-custom-interfaces-parameters.md">Lab notes &amp; viva →</a>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab5-custom-interfaces-parameters.md">Lab documentation →</a>
       </article>
 
       <article class="lab" style="--c:#51e07a">
@@ -216,7 +212,7 @@
         <p>One command starts a whole system: launch files for robot news, parameters, custom interfaces and turtlesim — and recording topic data into a rosbag.</p>
         <p class="files"><code>launch/*.launch.py</code> · <code>ros2 bag record</code></p>
         <div class="result"><b>Verified:</b> bag recorded 7 messages on /robot_news (25.0 KiB, ~3 s) and <code>ros2 bag info</code> read it back.</div>
-        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab6-launch-files-bags.md">Lab notes &amp; viva →</a>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab6-launch-files-bags.md">Lab documentation →</a>
       </article>
 
       <article class="lab" style="--c:#38e1c6">
@@ -224,7 +220,7 @@
         <p>A go-to-goal / “Catch Them All” style controller: it reads the turtle's pose, computes distance and angle error, and publishes velocity commands until each goal is reached.</p>
         <p class="files"><code>turtlesim_controller.py</code> · <code>turtle_math.py</code> · unit tests</p>
         <div class="result"><b>Verified:</b> turtle spawned at (5.54, 5.54), reached goal (8.0, 8.0) on screen; maths unit tests 3 passed.</div>
-        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab7-turtlesim-controller.md">Lab notes &amp; viva →</a>
+        <a class="doc" href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/lab7-turtlesim-controller.md">Lab documentation →</a>
       </article>
     </div>
   </section>
@@ -260,8 +256,8 @@ ros2 launch my_py_pkg turtlesim.launch.py</pre>
   </section>
 
   <section id="evidence">
-    <h2><span class="bar"></span>Test Evidence</h2>
-    <p class="lead">Verified on my VM on 12 Dec 2026 — Ubuntu 22.04.5, ROS 2 Humble.
+    <h2><span class="bar"></span>Test Results</h2>
+    <p class="lead">Tested on Ubuntu 22.04.5 with ROS 2 Humble (12 Dec 2026).
       Full log: <a href="https://github.com/Rehmanchaudhary/ros2-robot-programming/blob/main/docs/test-results.md">docs/test-results.md</a>.</p>
     <div class="panel" style="overflow-x:auto">
       <table>
@@ -277,24 +273,6 @@ ros2 launch my_py_pkg turtlesim.launch.py</pre>
     </div>
   </section>
 
-  <section id="viva">
-    <h2><span class="bar"></span>Viva Quick Points</h2>
-    <p class="lead">The one-line answers behind the code.</p>
-    <div class="viva">
-      <div class="panel"><b class="q">Node vs Topic?</b>
-        <p>A node is one small program doing one job. A topic is a named channel where nodes publish and subscribe to messages, again and again.</p></div>
-      <div class="panel"><b class="q">Service vs Action?</b>
-        <p>A service is a quick question-and-answer. An action is for a long task — it sends feedback while working and can be cancelled.</p></div>
-      <div class="panel"><b class="q">What is a parameter?</b>
-        <p>A node's setting, like LED brightness. It can be loaded from a YAML file and changed live while the node is running.</p></div>
-      <div class="panel"><b class="q">Why launch files?</b>
-        <p>One command starts many nodes together with their parameters, instead of opening a terminal for every node.</p></div>
-      <div class="panel"><b class="q">How does the turtle reach its goal?</b>
-        <p>It reads its pose, computes distance and angle error with atan2, and publishes Twist velocity on cmd_vel — a simple P controller: far means faster, close means slower.</p></div>
-      <div class="panel"><b class="q">What is a bag?</b>
-        <p>A recording of topic messages. You record once, then play it back later to test your code without the real robot.</p></div>
-    </div>
-  </section>
 
 </main>
 

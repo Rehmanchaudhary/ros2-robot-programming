@@ -11,12 +11,11 @@ My ROS 2 learning repository, following Dr Muhammad Kazim's
 > launch files, bags, and a turtlesim go-to-goal controller.
 > The LIMO robot lectures (Part B) are not in this repo yet.
 
-## Lab mapping
+## Labs
 
-The course site describes Part A (Lectures 2-7) as: nodes, topics,
+The labs follow the Part A topic order of the course: nodes, topics,
 services, custom interfaces, parameters, launch files, bags and the
-"Catch Them All" turtlesim project, with the go-to-goal controller in
-Lecture 6. My lab folders follow that order:
+"Catch Them All" turtlesim project.
 
 | Lab | Topic | Main files | Doc |
 | --- | --- | --- | --- |
@@ -28,11 +27,8 @@ Lecture 6. My lab folders follow that order:
 | 6 | Launch files + bags | `launch/*.launch.py`, `ros2 bag` | [docs/lab6-launch-files-bags.md](docs/lab6-launch-files-bags.md) |
 | 7 | Turtlesim controller | `turtlesim_controller`, `turtle_math` | [docs/lab7-turtlesim-controller.md](docs/lab7-turtlesim-controller.md) |
 
-Test evidence: [docs/test-results.md](docs/test-results.md).
+Test results: [docs/test-results.md](docs/test-results.md).
 
-Note: the exact lab numbering is my mapping of the Part A topics in
-course order. If sir numbers a lab differently, the topic files and
-docs above still show which work covers which topic.
 
 ## Setup
 
@@ -68,8 +64,8 @@ ros2 param set /parameters_node led_brightness 99
 ros2 launch my_py_pkg turtlesim.launch.py
 ```
 
-Each lab doc has the exact commands in order, the expected output,
-and short viva questions with answers.
+Each lab document lists the aim, files, run commands in order and the
+expected output.
 
 ## Repository layout
 

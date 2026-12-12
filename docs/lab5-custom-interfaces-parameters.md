@@ -45,9 +45,3 @@ ros2 param set /parameters_node led_brightness 999
 - Set LED response: `success=True, message='LED on=True brightness=200'`.
 - Count action feedback `0, 1, 2, 3, 4, 5`, result `final_number: 5`, status `SUCCEEDED`.
 - Parameter starts at `200` from YAML, changes live to `99`, and `999` is rejected because brightness must be 0 to 255.
-
-## Viva
-- **Why make custom interfaces?** Built-in types do not always fit my robot. `RobotStatus` groups name, battery and moving state in one message.
-- **Why is the interfaces package `ament_cmake`, not Python?** Interface files must be generated into code for each language, and CMake does that generation.
-- **What is a parameter?** A setting of a node, like brightness, that can be set from YAML or changed live without editing code.
-- **What does the parameter callback do?** It checks a new value before accepting it, so a bad value like 999 is rejected.

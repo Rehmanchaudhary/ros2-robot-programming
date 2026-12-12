@@ -33,7 +33,7 @@ A turtlesim window opens. The turtle starts at about `(5.54, 5.54)`,
 drives to `(8.0, 8.0)`, then to `(2.0, 2.0)`, `(8.0, 2.0)` and
 `(5.5, 5.5)`. The controller logs `Reached goal 1: (8.0, 8.0)` and so on.
 
-Verified on my VM on 2026-12-12: turtle spawned at `(5.544445, 5.544445)`,
+Test result (12 Dec 2026): turtle spawned at `(5.544445, 5.544445)`,
 reached goal 1 `(8.0, 8.0)`, then was seen at about `(2.22, 2.37)`
 on its way to goal 2. The maths unit tests also pass: 3 passed.
 
@@ -43,9 +43,3 @@ on its way to goal 2. The maths unit tests also pass: 3 passed.
 3. Publish a `Twist` on `/turtle1/cmd_vel`: linear speed from distance,
    angular speed from angle error. This is a simple P controller.
 4. If distance is below `0.1`, stop, log the goal, and take the next goal.
-
-## Viva
-- **What is `cmd_vel`?** The velocity command topic. `linear.x` is forward speed and `angular.z` is turning speed.
-- **Why `atan2`?** It gives the direction angle from the turtle to the target.
-- **Why normalize the angle?** So the turtle always turns the short way, between -pi and pi.
-- **What is a P controller?** Output is proportional to error: far from the goal means faster, close means slower.
