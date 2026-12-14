@@ -87,6 +87,41 @@
   .pass{color:var(--green);font-weight:700;white-space:nowrap}
 
 
+
+  /* ---------- interactive demo ---------- */
+  .demo-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+  .demo-card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px}
+  .demo-card h3{font-size:1.18rem;margin-bottom:6px}
+  .demo-card p{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+  .demo-card canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);
+    background:#0a1326;cursor:crosshair}
+  .readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:.86rem}
+  .readout span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--muted)}
+  .readout b{color:var(--accent);font-variant-numeric:tabular-nums}
+  .demo-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .demo-btns button{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.92rem}
+  .demo-btns button:hover{border-color:var(--accent);color:var(--accent)}
+  .flow{display:flex;align-items:center;gap:0;margin:18px 0 6px;flex-wrap:nowrap}
+  .node-box{background:rgba(56,225,198,.08);border:1px solid var(--accent);border-radius:12px;
+    padding:10px 12px;text-align:center;font-size:.85rem;font-weight:700;flex:0 0 auto}
+  .node-box small{display:block;color:var(--muted);font-weight:400;font-size:.75rem}
+  .node-box.topic{border-color:var(--accent2);background:rgba(124,108,255,.1)}
+  .wire{position:relative;flex:1 1 30px;height:3px;background:var(--line);min-width:26px;overflow:visible}
+  .wire i{position:absolute;top:50%;left:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse-move 1.6s linear infinite}
+  .wire i:nth-child(2){animation-delay:.53s;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+  .wire i:nth-child(3){animation-delay:1.06s;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+  @keyframes pulse-move{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 9px);opacity:0}}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:820px){.demo-grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){
+    .wire i{animation:none}.reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
   footer{margin-top:64px;padding:36px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.94rem}
   footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
 
@@ -116,7 +151,8 @@
           <span class="chip">Roll No. <b>70177702</b></span>
         </div>
         <div class="cta">
-          <a class="btn primary" href="#labs">Explore the labs ↓</a>
+          <a class="btn primary" href="#demo">▶ Live demo</a>
+          <a class="btn ghost" href="#labs">Explore the labs ↓</a>
           <a class="btn ghost" href="https://github.com/Rehmanchaudhary/ros2-robot-programming">View code on GitHub</a>
         </div>
       </div>
@@ -159,6 +195,53 @@
 </header>
 
 <main class="wrap">
+
+
+  <section id="demo">
+    <h2><span class="bar"></span>Live Demo</h2>
+    <p class="lead">The same controller logic from Lab 7, running in your browser: proportional control
+      (linear gain 0.5, angular gain 4.0) driving the turtle through its goals.
+      <b style="color:var(--text)">Click anywhere on the field to set a new goal.</b></p>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <h3>Lab 7 — Turtlesim go-to-goal controller</h3>
+        <p>Goals: (8, 8) → (2, 2) → (8, 2) → (5.5, 5.5), exactly as in <code>turtlesim_controller.py</code>.</p>
+        <canvas id="turtleCanvas" width="560" height="560" aria-label="Animated turtlesim controller demo"></canvas>
+        <div class="readout">
+          <span>pose x <b id="rX">5.54</b></span><span>y <b id="rY">5.54</b></span>
+          <span>θ <b id="rT">0.00</b> rad</span><span>linear.x <b id="rL">0.00</b></span>
+          <span>angular.z <b id="rA">0.00</b></span><span>goal <b id="rG">(8, 8)</b></span>
+        </div>
+        <div class="demo-btns">
+          <button id="btnPause" type="button">Pause</button>
+          <button id="btnReset" type="button">Reset turtle</button>
+        </div>
+      </div>
+      <div>
+        <div class="demo-card" style="margin-bottom:18px">
+          <h3>Lab 8 — Differential-drive robot</h3>
+          <p>Top view of the URDF robot: chassis, spinning wheels, caster, camera and a sweeping lidar.</p>
+          <canvas id="robotCanvas" width="520" height="300" aria-label="Animated differential drive robot"></canvas>
+          <div class="readout">
+            <span>base_link → left_wheel_link <b>continuous</b></span>
+            <span>lidar_link <b>sweeping</b></span>
+          </div>
+        </div>
+        <div class="demo-card">
+          <h3>Lab 2 — Topics in motion</h3>
+          <p>Messages flowing from publisher to subscriber, the way <code>/robot_news</code> works.</p>
+          <div class="flow" aria-hidden="true">
+            <div class="node-box">robot_news_station<small>publisher</small></div>
+            <div class="wire"><i></i><i></i><i></i></div>
+            <div class="node-box topic">/robot_news<small>std_msgs/String</small></div>
+            <div class="wire"><i></i><i></i><i></i></div>
+            <div class="node-box">smartphone<small>subscriber</small></div>
+          </div>
+          <p style="margin:10px 0 0">“Hi, this is LIMO from the robot news station.” — every 0.5 s.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="labs">
     <h2><span class="bar"></span>The Labs</h2>
@@ -297,6 +380,207 @@ ros2 launch my_robot_description display.launch.py</pre>
     </div>
   </div>
 </footer>
+
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- scroll reveal ---- */
+  var revealEls = document.querySelectorAll(".lab,.demo-card,.stat,.panel");
+  revealEls.forEach(function(el){ el.classList.add("reveal"); });
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+    }, {threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- Lab 7 turtlesim controller (same maths as turtle_math.py) ---- */
+  var WORLD = 11.09;
+  function normalizeAngle(a){
+    while(a > Math.PI) a -= 2*Math.PI;
+    while(a < -Math.PI) a += 2*Math.PI;
+    return a;
+  }
+  function computeVelocity(x,y,theta,tx,ty){
+    var dx = tx-x, dy = ty-y;
+    var distance = Math.sqrt(dx*dx + dy*dy);
+    var angleError = normalizeAngle(Math.atan2(dy,dx) - theta);
+    var linear = Math.min(0.5*distance, 2.0);
+    var angular = Math.max(-2.0, Math.min(4.0*angleError, 2.0));
+    return {linear:linear, angular:angular, distance:distance};
+  }
+
+  var cv = document.getElementById("turtleCanvas");
+  if (cv) {
+    var ctx = cv.getContext("2d");
+    var goals = [[8,8],[2,2],[8,2],[5.5,5.5]];
+    var turtle, goalIndex, trail, paused = false, customGoal = null;
+    function reset(){
+      turtle = {x:5.544445, y:5.544445, theta:0};
+      goalIndex = 0; trail = [[turtle.x,turtle.y]]; customGoal = null;
+    }
+    reset();
+    function px(x){ return x/WORLD*cv.width; }
+    function py(y){ return cv.height - y/WORLD*cv.height; }
+    function drawTurtle(){
+      ctx.save();
+      ctx.translate(px(turtle.x), py(turtle.y));
+      ctx.rotate(-turtle.theta);
+      var s = cv.width/560;
+      ctx.scale(s,s);
+      ctx.fillStyle = "#35d99a";
+      [[-24,-20],[ -24,20],[18,-22],[18,22]].forEach(function(f){
+        ctx.beginPath(); ctx.ellipse(f[0],f[1],10,6,f[1]<0?-.6:.6,0,2*Math.PI); ctx.fill();
+      });
+      ctx.beginPath(); ctx.ellipse(0,0,30,23,0,0,2*Math.PI); ctx.fillStyle="#1f9d74"; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0,0,21,15,0,0,2*Math.PI); ctx.fillStyle="#27c48f"; ctx.fill();
+      ctx.strokeStyle="#157a57"; ctx.lineWidth=2.5;
+      ctx.beginPath();
+      ctx.moveTo(-21,0); ctx.lineTo(21,0); ctx.moveTo(0,-15); ctx.lineTo(0,15);
+      ctx.moveTo(-14,-11); ctx.lineTo(14,11); ctx.moveTo(14,-11); ctx.lineTo(-14,11);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(34,0,10,0,2*Math.PI); ctx.fillStyle="#35d99a"; ctx.fill();
+      ctx.beginPath(); ctx.arc(38,-3,2.2,0,2*Math.PI); ctx.fillStyle="#06281c"; ctx.fill();
+      ctx.restore();
+    }
+    function draw(){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      ctx.strokeStyle="#1b2c4f"; ctx.lineWidth=1;
+      for(var i=1;i<11;i++){
+        ctx.beginPath(); ctx.moveTo(px(i),0); ctx.lineTo(px(i),cv.height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0,py(i)); ctx.lineTo(cv.width,py(i)); ctx.stroke();
+      }
+      if (trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(px(trail[0][0]), py(trail[0][1]));
+        for(var j=1;j<trail.length;j++) ctx.lineTo(px(trail[j][0]), py(trail[j][1]));
+        ctx.strokeStyle="rgba(56,225,198,.75)"; ctx.lineWidth=3; ctx.lineJoin="round"; ctx.stroke();
+      }
+      var g = customGoal || goals[goalIndex];
+      ctx.beginPath(); ctx.arc(px(g[0]),py(g[1]),13,0,2*Math.PI);
+      ctx.strokeStyle="#ff6b9d"; ctx.lineWidth=4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(px(g[0]),py(g[1]),4.5,0,2*Math.PI); ctx.fillStyle="#ff6b9d"; ctx.fill();
+      drawTurtle();
+    }
+    var last = null, cmd = {linear:0, angular:0};
+    function step(ts){
+      if (last === null) last = ts;
+      var dt = Math.min((ts-last)/1000, 0.05); last = ts;
+      if (!paused) {
+        var g = customGoal || goals[goalIndex];
+        cmd = computeVelocity(turtle.x,turtle.y,turtle.theta,g[0],g[1]);
+        if (cmd.distance < 0.1) {
+          if (customGoal) { customGoal = null; }
+          else goalIndex = (goalIndex+1) % goals.length;
+          cmd = {linear:0, angular:0};
+        } else {
+          turtle.theta = normalizeAngle(turtle.theta + cmd.angular*dt);
+          turtle.x += cmd.linear*Math.cos(turtle.theta)*dt;
+          turtle.y += cmd.linear*Math.sin(turtle.theta)*dt;
+          trail.push([turtle.x,turtle.y]);
+          if (trail.length > 4000) trail.shift();
+        }
+        document.getElementById("rX").textContent = turtle.x.toFixed(2);
+        document.getElementById("rY").textContent = turtle.y.toFixed(2);
+        document.getElementById("rT").textContent = turtle.theta.toFixed(2);
+        document.getElementById("rL").textContent = cmd.linear.toFixed(2);
+        document.getElementById("rA").textContent = cmd.angular.toFixed(2);
+        var gg = customGoal || goals[goalIndex];
+        document.getElementById("rG").textContent = "("+gg[0].toFixed(1)+", "+gg[1].toFixed(1)+")";
+      }
+      draw();
+      if (!reduced) requestAnimationFrame(step);
+    }
+    draw();
+    if (!reduced) requestAnimationFrame(step);
+    cv.addEventListener("click", function(ev){
+      var r = cv.getBoundingClientRect();
+      var x = (ev.clientX-r.left)/r.width*WORLD;
+      var y = WORLD - (ev.clientY-r.top)/r.height*WORLD;
+      customGoal = [Math.max(.4,Math.min(WORLD-.4,x)), Math.max(.4,Math.min(WORLD-.4,y))];
+      if (reduced) { turtle.x = customGoal[0]; turtle.y = customGoal[1]; draw(); }
+    });
+    var btnP = document.getElementById("btnPause");
+    btnP.addEventListener("click", function(){
+      paused = !paused; btnP.textContent = paused ? "Resume" : "Pause";
+    });
+    document.getElementById("btnReset").addEventListener("click", function(){ reset(); draw(); });
+  }
+
+  /* ---- Lab 8 differential-drive robot ---- */
+  var rc = document.getElementById("robotCanvas");
+  if (rc) {
+    var rctx = rc.getContext("2d");
+    var t0 = null;
+    function drawRobot(ts){
+      if (t0 === null) t0 = ts;
+      var t = (ts-t0)/1000;
+      var cx = rc.width/2 + Math.cos(t*0.45)*120;
+      var cy = rc.height/2 + Math.sin(t*0.9)*62;
+      var heading = Math.atan2(Math.cos(t*0.9)*0.9*62, -Math.sin(t*0.45)*0.45*120);
+      rctx.clearRect(0,0,rc.width,rc.height);
+      rctx.strokeStyle="#1b2c4f"; rctx.lineWidth=1;
+      for(var i=0;i<rc.width;i+=44){ rctx.beginPath(); rctx.moveTo(i,0); rctx.lineTo(i,rc.height); rctx.stroke(); }
+      for(var j=0;j<rc.height;j+=44){ rctx.beginPath(); rctx.moveTo(0,j); rctx.lineTo(rc.width,j); rctx.stroke(); }
+      /* path trail */
+      rctx.beginPath();
+      for(var m=0;m<=80;m++){
+        var tm = t - m*0.06;
+        var X2 = rc.width/2 + Math.cos(tm*0.45)*120;
+        var Y2 = rc.height/2 + Math.sin(tm*0.9)*62;
+        if(m===0) rctx.moveTo(X2,Y2); else rctx.lineTo(X2,Y2);
+      }
+      rctx.strokeStyle="rgba(124,108,255,.65)"; rctx.lineWidth=3; rctx.stroke();
+      rctx.save();
+      rctx.translate(cx,cy); rctx.rotate(heading);
+      /* lidar sweep */
+      var sweep = t*2.6;
+      rctx.beginPath();
+      rctx.moveTo(6,0);
+      rctx.arc(6,0,86,sweep-0.5,sweep);
+      rctx.closePath();
+      rctx.fillStyle="rgba(56,225,198,.16)"; rctx.fill();
+      rctx.beginPath(); rctx.moveTo(6,0);
+      rctx.lineTo(6+Math.cos(sweep)*86, Math.sin(sweep)*86);
+      rctx.strokeStyle="rgba(56,225,198,.8)"; rctx.lineWidth=2; rctx.stroke();
+      /* wheels */
+      var spin = t*7;
+      [-34,34].forEach(function(wy){
+        rctx.save(); rctx.translate(0,wy);
+        rctx.fillStyle="#0b1220"; rctx.strokeStyle="#38e1c6"; rctx.lineWidth=2;
+        rctx.beginPath(); rctx.roundRect(-26,-9,52,18,8); rctx.fill(); rctx.stroke();
+        rctx.strokeStyle="#a9b8d8"; rctx.lineWidth=2;
+        for(var s2=-1;s2<=1;s2++){
+          var off = ((spin*10 + s2*16) % 48) - 24;
+          rctx.beginPath(); rctx.moveTo(off,-8); rctx.lineTo(off,8); rctx.stroke();
+        }
+        rctx.restore();
+      });
+      /* chassis */
+      rctx.fillStyle="#16263f"; rctx.strokeStyle="#7c6cff"; rctx.lineWidth=2.5;
+      rctx.beginPath(); rctx.roundRect(-42,-30,84,60,14); rctx.fill(); rctx.stroke();
+      rctx.fillStyle="#22345c";
+      rctx.beginPath(); rctx.roundRect(-30,-20,44,40,10); rctx.fill();
+      /* lidar puck + camera */
+      rctx.beginPath(); rctx.arc(6,0,11,0,2*Math.PI); rctx.fillStyle="#38e1c6"; rctx.fill();
+      rctx.beginPath(); rctx.arc(6,0,5,0,2*Math.PI); rctx.fillStyle="#04222b"; rctx.fill();
+      rctx.fillStyle="#ffb454";
+      rctx.beginPath(); rctx.roundRect(34,-8,10,16,3); rctx.fill();
+      /* caster */
+      rctx.beginPath(); rctx.arc(-36,0,6,0,2*Math.PI); rctx.fillStyle="#a9b8d8"; rctx.fill();
+      rctx.restore();
+      if (!reduced) requestAnimationFrame(drawRobot);
+    }
+    if (reduced) drawRobot(performance.now()+1000);
+    else requestAnimationFrame(drawRobot);
+  }
+})();
+</script>
 
 </body>
 </html>
