@@ -4,6 +4,8 @@
 
 🌐 **Live site: https://rehmanchaudhary.github.io/ros2-robot-programming/**
 
+▶️ **[Interactive live demo](https://rehmanchaudhary.github.io/ros2-robot-programming/#demo)** — the Lab 7 turtlesim go-to-goal controller, Lab 8 robot and Lab 2 topic flow, animated in the browser. No ROS install needed; click the field to set the turtle a new goal.
+
 A ROS 2 project covering the core building blocks of robot software:
 nodes, topics, services, actions, custom interfaces, parameters,
 launch files, bags, a turtlesim go-to-goal controller, and a
