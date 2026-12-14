@@ -16,7 +16,7 @@ First, in every new terminal, run these two lines:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ```
 
 **Terminal 1**:
@@ -27,7 +27,7 @@ ros2 launch my_py_pkg turtlesim.launch.py
 **Terminal 2** (pose; stop with Ctrl+C):
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ros2 topic echo /turtle1/pose
 ```
 

@@ -28,14 +28,14 @@ First, in every new terminal, run these two lines:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ```
 
 Check the model without opening RViz:
 
 **Terminal 1**
 ```bash
-xacro ~/ros2_ws/src/my_robot_description/urdf/robot.urdf.xacro -o /tmp/robot.urdf
+xacro src/my_robot_description/urdf/robot.urdf.xacro -o /tmp/robot.urdf
 check_urdf /tmp/robot.urdf
 ```
 
@@ -49,7 +49,7 @@ ros2 launch my_robot_description display.launch.py
 **Terminal 2** (while RViz is open)
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ros2 topic list
 ros2 run tf2_ros tf2_echo base_link left_wheel_link
 ```

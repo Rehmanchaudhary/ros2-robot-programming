@@ -21,7 +21,7 @@ First, in every new terminal, run these two lines:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ```
 
 **Terminal 1** — interface definitions, then the custom interfaces demo:
@@ -35,7 +35,7 @@ ros2 launch my_py_pkg custom_interfaces.launch.py
 **Terminal 2** — call the service and action while Terminal 1 runs:
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ros2 service call /set_led my_robot_interfaces/srv/SetLed "{led_on: true, brightness: 200}"
 ros2 action send_goal /count_until my_robot_interfaces/action/CountUntil "{target_number: 5}" --feedback
 ```
@@ -48,7 +48,7 @@ ros2 launch my_py_pkg parameters.launch.py
 **Terminal 2**:
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ros2 param get /parameters_node led_brightness
 ros2 param set /parameters_node led_brightness 99
 ros2 param set /parameters_node led_brightness 999

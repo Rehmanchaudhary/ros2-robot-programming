@@ -1,5 +1,7 @@
 # ROS 2 Robot Programming - Labs 1 to 8
 
+[![ROS 2 Build](https://github.com/Rehmanchaudhary/ros2-robot-programming/actions/workflows/ros2-build.yml/badge.svg)](https://github.com/Rehmanchaudhary/ros2-robot-programming/actions/workflows/ros2-build.yml)
+
 🌐 **Live site: https://rehmanchaudhary.github.io/ros2-robot-programming/**
 
 A ROS 2 project covering the core building blocks of robot software:
@@ -46,7 +48,6 @@ source install/setup.bash
 
 Expected output ends with `Summary: 4 packages finished`.
 Run the two `source` lines again in every new terminal.
-On my VM the same packages also live in `~/ros2_ws/src`.
 
 ## Quick demos
 

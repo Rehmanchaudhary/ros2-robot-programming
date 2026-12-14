@@ -16,7 +16,7 @@ First, in every new terminal, run these two lines:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ```
 
 **Terminal 1** — one launch file starts publisher and subscriber:
@@ -37,7 +37,7 @@ ros2 run my_py_pkg robot_news_station
 **Terminal 2** (record, then stop recording with Ctrl+C):
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ros2 bag record -o robot_news_bag /robot_news
 ```
 

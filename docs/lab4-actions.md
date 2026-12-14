@@ -12,7 +12,7 @@ First, in every new terminal, run these two lines:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/ros2_ws/install/setup.bash
+source install/setup.bash
 ```
 
 Terminal 1:
