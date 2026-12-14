@@ -1,0 +1,39 @@
+name: ROS 2 Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: colcon build (Humble)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up ROS 2 Humble
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: humble
+
+      - name: Install dependencies with rosdep
+        run: |
+          source /opt/ros/humble/setup.bash
+          rosdep update
+          rosdep install --from-paths src --ignore-src -r -y
+
+      - name: Build all packages
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build
+
+      - name: Run Lab 7 unit tests and Lab 8 Xacro check
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          python3 -m pytest src/my_py_pkg/test/test_turtle_math.py -q
+          xacro src/my_robot_description/urdf/robot.urdf.xacro -o /tmp/robot.urdf
+          python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('/tmp/robot.urdf').getroot(); assert r.tag == 'robot'; print('URDF OK:', r.get('name'), len(r.findall('link')), 'links')"
